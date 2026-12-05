@@ -1,23 +1,20 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { DonateComponent } from './donate.component';
 
 describe('DonateComponent', () => {
-  let component: DonateComponent;
-  let fixture: ComponentFixture<DonateComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DonateComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(DonateComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [DonateComponent],
+      providers: [provideRouter([]), provideHttpClient()],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders its page content', () => {
+    const fixture = TestBed.createComponent(DonateComponent);
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Support the Dojo');
   });
 });

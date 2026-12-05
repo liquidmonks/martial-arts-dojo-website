@@ -1,23 +1,20 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { StorefrontComponent } from './storefront.component';
 
 describe('StorefrontComponent', () => {
-  let component: StorefrontComponent;
-  let fixture: ComponentFixture<StorefrontComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [StorefrontComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(StorefrontComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [StorefrontComponent],
+      providers: [provideRouter([]), provideHttpClient()],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders its page content', () => {
+    const fixture = TestBed.createComponent(StorefrontComponent);
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Oak Bokken');
   });
 });

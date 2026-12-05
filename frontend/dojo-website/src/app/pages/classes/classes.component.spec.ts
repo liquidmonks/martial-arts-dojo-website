@@ -1,23 +1,20 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { ClassesComponent } from './classes.component';
 
 describe('ClassesComponent', () => {
-  let component: ClassesComponent;
-  let fixture: ComponentFixture<ClassesComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ClassesComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(ClassesComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [ClassesComponent],
+      providers: [provideRouter([]), provideHttpClient()],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders its page content', () => {
+    const fixture = TestBed.createComponent(ClassesComponent);
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Beginner Aikido');
   });
 });

@@ -1,23 +1,20 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { provideHttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { VisitComponent } from './visit.component';
 
 describe('VisitComponent', () => {
-  let component: VisitComponent;
-  let fixture: ComponentFixture<VisitComponent>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [VisitComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(VisitComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [VisitComponent],
+      providers: [provideRouter([]), provideHttpClient()],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('renders its page content', () => {
+    const fixture = TestBed.createComponent(VisitComponent);
+    fixture.detectChanges();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Training hours');
   });
 });

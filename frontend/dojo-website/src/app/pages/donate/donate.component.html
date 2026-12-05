@@ -1,1 +1,20 @@
-<p>donate works!</p>
+<h1 class="text-4xl font-bold">Support the Dojo</h1>
+<p class="mt-4 max-w-2xl text-stone-700">
+  Northside Budokan runs on member dues and the generosity of its community. Donations help maintain the mats, fund
+  scholarships and keep classes affordable.
+</p>
+
+<ul class="mt-8 grid gap-4 sm:grid-cols-3">
+  @for (tier of tiers; track tier.amount) {
+    <li class="rounded-lg border border-stone-300 bg-white p-5">
+      <p class="text-3xl font-bold text-vermilion">{{ '$' + tier.amount }}</p>
+      <p class="mt-2 text-stone-700">{{ tier.purpose }}</p>
+    </li>
+  }
+</ul>
+
+<p class="mt-8 rounded border-l-4 border-vermilion bg-stone-100 p-4 text-sm text-stone-700">
+  This starter site does not process payments. Connect your own donation provider (for example a hosted payment link
+  from your payment processor) to the button below.
+</p>
+<button type="button" disabled class="mt-4 cursor-not-allowed rounded bg-stone-400 px-5 py-2 font-semibold text-white">Donate (configure a payment link)</button>

@@ -1,1 +1,41 @@
-<p>visit works!</p>
+<h1 class="text-4xl font-bold">Visit the Dojo</h1>
+
+<div class="mt-8 grid gap-8 md:grid-cols-2">
+  <section>
+    <h2 class="text-2xl font-bold">Find us</h2>
+    <address class="mt-3 not-italic text-stone-700">
+      @for (line of address; track line) {
+        {{ line }}<br />
+      }
+      <span class="mt-2 block">Phone: {{ phone }}</span>
+      <span class="block">Email: {{ email }}</span>
+    </address>
+    <p class="mt-3 text-sm text-stone-600">Replace this sample address with your dojo's real details.</p>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold">Training hours</h2>
+    <table class="mt-3 w-full text-left">
+      <tbody>
+        @for (row of hours; track row.day) {
+          <tr class="border-b border-stone-300">
+            <th scope="row" class="py-2 pr-4 font-semibold">{{ row.day }}</th>
+            <td class="py-2 text-stone-700">{{ row.hours }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<section class="mt-10">
+  <h2 class="text-2xl font-bold">First-visit FAQ</h2>
+  <dl class="mt-3 space-y-4">
+    @for (faq of faqs; track faq.q) {
+      <div>
+        <dt class="font-semibold">{{ faq.q }}</dt>
+        <dd class="text-stone-700">{{ faq.a }}</dd>
+      </div>
+    }
+  </dl>
+</section>

@@ -1,1 +1,20 @@
-<p>about works!</p>
+<section>
+  <h1 class="text-4xl font-bold">Welcome to Northside Budokan</h1>
+  <p class="mt-4 max-w-2xl text-lg text-stone-700">
+    A friendly aikido and martial arts studio for adults and kids. We teach practical, non-competitive technique in a
+    welcoming dojo where beginners are always encouraged to step on the mat.
+  </p>
+  <div class="mt-6 flex gap-3">
+    <a routerLink="/classes" class="rounded bg-vermilion px-5 py-2 font-semibold text-white hover:bg-red-800">See the class schedule</a>
+    <a routerLink="/visit" class="rounded border border-ink px-5 py-2 font-semibold hover:bg-stone-200">Plan a visit</a>
+  </div>
+</section>
+
+<section class="mt-12 grid gap-6 sm:grid-cols-3">
+  @for (pillar of pillars; track pillar.title) {
+    <article class="rounded-lg border border-stone-300 bg-white p-5">
+      <h2 class="text-xl font-bold">{{ pillar.title }}</h2>
+      <p class="mt-2 text-stone-700">{{ pillar.text }}</p>
+    </article>
+  }
+</section>

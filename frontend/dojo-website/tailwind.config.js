@@ -1,11 +1,17 @@
+/** @type {import('tailwindcss').Config} */
 module.exports = {
-  purge: ['./src/**/*.{html,ts}'],
-  darkMode: false, // or 'media' or 'class'
+  content: ['./src/**/*.{html,ts}'],
   theme: {
-    extend: {},
-  },
-  variants: {
-    extend: {},
+    extend: {
+      colors: {
+        ink: '#1c1917',
+        vermilion: '#b91c1c',
+        paper: '#faf7f2',
+      },
+      fontFamily: {
+        display: ['Georgia', 'Cambria', 'serif'],
+      },
+    },
   },
   plugins: [],
-}
+};

@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { WordPressContentService } from '../../services/wordpress-content.service';
 
 @Component({
   selector: 'app-instructors',
   standalone: true,
-  imports: [],
   templateUrl: './instructors.component.html',
-  styleUrl: './instructors.component.css'
 })
 export class InstructorsComponent {
-
+  readonly instructors = toSignal(inject(WordPressContentService).getInstructors(), { initialValue: [] });
 }

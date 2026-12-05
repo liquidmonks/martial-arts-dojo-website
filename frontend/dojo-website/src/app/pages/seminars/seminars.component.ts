@@ -1,12 +1,14 @@
-import { Component } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { WordPressContentService } from '../../services/wordpress-content.service';
 
 @Component({
   selector: 'app-seminars',
   standalone: true,
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './seminars.component.html',
-  styleUrl: './seminars.component.css'
 })
 export class SeminarsComponent {
-
+  readonly seminars = toSignal(inject(WordPressContentService).getSeminars(), { initialValue: [] });
 }

@@ -1,12 +1,14 @@
-import { Component } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { WordPressContentService } from '../../services/wordpress-content.service';
 
 @Component({
   selector: 'app-storefront',
   standalone: true,
-  imports: [],
+  imports: [CurrencyPipe],
   templateUrl: './storefront.component.html',
-  styleUrl: './storefront.component.css'
 })
 export class StorefrontComponent {
-
+  readonly products = toSignal(inject(WordPressContentService).getProducts(), { initialValue: [] });
 }
