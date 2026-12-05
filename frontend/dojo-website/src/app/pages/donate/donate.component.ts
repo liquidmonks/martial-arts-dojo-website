@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-donate',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './donate.component.html',
 })
 export class DonateComponent {

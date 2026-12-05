@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { NewsEventsComponent } from './news-events.component';
@@ -7,7 +7,7 @@ describe('NewsEventsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NewsEventsComponent],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [provideRouter([]), provideHttpClient(withXhr())],
     }).compileComponents();
   });
 

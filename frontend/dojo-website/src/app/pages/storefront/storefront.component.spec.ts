@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { StorefrontComponent } from './storefront.component';
@@ -7,7 +7,7 @@ describe('StorefrontComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [StorefrontComponent],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [provideRouter([]), provideHttpClient(withXhr())],
     }).compileComponents();
   });
 

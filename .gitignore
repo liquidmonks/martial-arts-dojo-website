@@ -56,3 +56,6 @@ wp-config.php
 node_modules/
 dist/
 .playwright-mcp/
+
+# Editor settings
+.vscode/

@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { SAMPLE_CLASSES, SAMPLE_NEWS } from './sample-data';
@@ -6,7 +6,7 @@ import { WP_API_BASE_URL, WordPressContentService, stripHtml } from './wordpress
 
 function setup(baseUrl: string) {
   TestBed.configureTestingModule({
-    providers: [provideHttpClient(), provideHttpClientTesting(), { provide: WP_API_BASE_URL, useValue: baseUrl }],
+    providers: [provideHttpClient(withXhr()), provideHttpClientTesting(), { provide: WP_API_BASE_URL, useValue: baseUrl }],
   });
   return {
     service: TestBed.inject(WordPressContentService),

@@ -1,4 +1,4 @@
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { ResourcesComponent } from './resources.component';
@@ -7,7 +7,7 @@ describe('ResourcesComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ResourcesComponent],
-      providers: [provideRouter([]), provideHttpClient()],
+      providers: [provideRouter([]), provideHttpClient(withXhr())],
     }).compileComponents();
   });
 
